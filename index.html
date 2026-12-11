@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090e19" />
+  <meta name="description" content="Forex AI market analysis dashboard with TradingView charts, signal calculator and risk management tools." />
+  <title>Forex AI — Market Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">F</span><span>FOREX<span class="brand-muted">AI</span><small>MARKET INTELLIGENCE</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#charts"><span>⌁</span> Live charts</a>
+        <a class="nav-link" href="#analysis"><span>◈</span> Signal analysis</a>
+        <a class="nav-link" href="#strategies"><span>◎</span> Strategies</a>
+        <a class="nav-link" href="#risk"><span>⌗</span> Risk calculator</a>
+        <a class="nav-link" href="#journal"><span>▤</span> Trade journal</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><strong>V1 Starter</strong><small>Chart: TradingView embed</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div><div class="eyebrow">MARKET WORKSPACE</div><h1>Market overview</h1></div>
+        <div class="top-actions"><span class="market-status"><i></i> MARKET DATA VIA TRADINGVIEW</span><button class="outline-btn" id="refreshBtn">↻ Refresh view</button></div>
+      </header>
+
+      <section class="welcome-row" id="overview">
+        <div><p class="muted">YOUR TRADING COMMAND CENTER</p><h2>Make decisions with a plan.</h2><p class="subtext">Charts, technical analysis and risk tools in one place.</p></div>
+        <div class="date-pill" id="todayLabel">FOREX MARKET</div>
+      </section>
+
+      <section class="market-strip">
+        <div class="market-card"><span>SELECTED PAIR</span><strong id="pairDisplay">EUR/USD</strong><small>Forex · Major</small></div>
+        <div class="market-card"><span>TIMEFRAME</span><strong id="tfDisplay">1 hour</strong><small>Chart interval</small></div>
+        <div class="market-card"><span>ANALYSIS STATUS</span><strong class="wait-text" id="signalStatus">WAIT</strong><small id="signalHint">Enter indicator values to calculate</small></div>
+        <div class="market-card"><span>RISK / REWARD</span><strong id="rrDisplay">1 : 2</strong><small>Default target plan</small></div>
+      </section>
+
+      <section class="content-grid chart-layout" id="charts">
+        <div class="panel chart-panel">
+          <div class="panel-heading">
+            <div><div class="eyebrow">PRICE ACTION</div><h3>Live market chart</h3></div>
+            <div class="chart-controls">
+              <select id="symbolSelect" aria-label="Currency pair">
+                <option value="OANDA:EURUSD">EUR/USD</option><option value="OANDA:GBPUSD">GBP/USD</option>
+                <option value="OANDA:USDJPY">USD/JPY</option><option value="OANDA:XAUUSD">XAU/USD (Gold)</option>
+                <option value="OANDA:AUDUSD">AUD/USD</option><option value="OANDA:USDCAD">USD/CAD</option>
+                <option value="OANDA:USDCHF">USD/CHF</option><option value="OANDA:NZDUSD">NZD/USD</option>
+              </select>
+              <select id="timeframeSelect" aria-label="Chart timeframe">
+                <option value="5">5m</option><option value="15">15m</option><option value="60" selected>1H</option>
+                <option value="240">4H</option><option value="D">1D</option><option value="W">1W</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart-frame" id="chartFrame">
+            <div class="chart-loading">Loading TradingView chart…</div>
+            <iframe id="tvChart" title="TradingView live chart" src="https://www.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol=OANDA%3AEURUSD&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=%230d1422&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&studies=%5B%5D&locale=en" allowtransparency="true" frameborder="0" scrolling="no"></iframe>
+          </div>
+          <p class="chart-note">Chart provided by TradingView. Prices and availability may vary by broker and data provider.</p>
+        </div>
+        <div class="panel quick-panel">
+          <div class="panel-heading"><div><div class="eyebrow">SIGNAL SNAPSHOT</div><h3>Technical bias</h3></div><span class="tag">MANUAL INPUT</span></div>
+          <div class="signal-orb wait" id="signalOrb"><span id="orbArrow">↔</span><strong id="orbText">WAIT</strong><small id="confidence">No calculation yet</small></div>
+          <div class="signal-details">
+            <div><span>Entry</span><strong id="entryOut">—</strong></div>
+            <div><span>Stop loss</span><strong id="slOut">—</strong></div>
+            <div><span>Take profit 1</span><strong id="tp1Out">—</strong></div>
+            <div><span>Take profit 2</span><strong id="tp2Out">—</strong></div>
+            <div><span>Take profit 3</span><strong id="tp3Out">—</strong></div>
+          </div>
+          <p class="tiny-note">This signal is calculated only from values you enter below. It is not an automatically streamed TradingView signal.</p>
+          <a class="text-link" href="#analysis">Open signal calculator →</a>
+        </div>
+      </section>
+
+      <section class="content-grid lower-grid" id="analysis">
+        <div class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">TECHNICAL ENGINE</div><h3>Calculate a trade setup</h3></div><span class="tag">RULE-BASED</span></div>
+          <p class="subtext compact">Enter the latest values from your chart. Use the same timeframe for all indicators.</p>
+          <div class="form-grid">
+            <label>Current price<input type="number" id="priceInput" placeholder="e.g. 1.08500" step="any"></label>
+            <label>EMA 20<input type="number" id="ema20Input" placeholder="EMA 20" step="any"></label>
+            <label>EMA 50<input type="number" id="ema50Input" placeholder="EMA 50" step="any"></label>
+            <label>RSI (14)<input type="number" id="rsiInput" placeholder="0–100" min="0" max="100" step="any"></label>
+            <label>ATR (14)<input type="number" id="atrInput" placeholder="e.g. 0.00120" min="0" step="any"></label>
+            <label>Stop distance (ATR multiplier)<input type="number" id="atrMultInput" value="1.5" min="0.1" max="10" step="0.1"></label>
+          </div>
+          <div class="button-row"><button class="primary-btn" id="calculateBtn">Calculate BUY / SELL</button><button class="ghost-btn" id="clearBtn">Clear inputs</button></div>
+          <div class="rule-box"><strong>Starter rules</strong><span>BUY: EMA20 above EMA50 and RSI between 50–70. SELL: EMA20 below EMA50 and RSI between 30–50. Otherwise WAIT.</span></div>
+          <div class="disclaimer">Educational tool only. Confirm signals with price action, news and your own risk rules. No signal guarantees profit.</div>
+        </div>
+
+        <div class="panel" id="risk">
+          <div class="panel-heading"><div><div class="eyebrow">POSITION SIZING</div><h3>Risk calculator</h3></div><span class="tag">PLANNING TOOL</span></div>
+          <div class="form-grid one-col">
+            <label>Account balance ($)<input type="number" id="balanceInput" value="1000" min="0" step="any"></label>
+            <label>Risk per trade (%)<input type="number" id="riskInput" value="1" min="0.1" max="10" step="0.1"></label>
+            <label>Stop-loss distance (pips)<input type="number" id="stopPipsInput" value="20" min="0.1" step="any"></label>
+            <label>Value per pip per 1.00 lot ($)<input type="number" id="pipValueInput" value="10" min="0.01" step="any"></label>
+          </div>
+          <div class="risk-result"><span>Suggested position size</span><strong id="lotOut">0.05 lots</strong><small id="riskMoneyOut">$10.00 risk per trade</small></div>
+          <p class="tiny-note">Pip value varies by pair, account currency and price. Adjust it for the instrument you trade. Gold uses different point conventions.</p>
+        </div>
+      </section>
+
+      <section class="panel strategies-panel" id="strategies">
+        <div class="panel-heading"><div><div class="eyebrow">YOUR PLAYBOOK</div><h3>Trading strategies</h3></div><span class="tag">10 METHODS</span></div>
+        <div class="strategy-grid">
+          <article class="strategy-card"><b>01</b><h4>Smart Money Concepts</h4><p>Structure breaks, liquidity, order blocks and fair value gaps.</p><span>SMC</span></article>
+          <article class="strategy-card"><b>02</b><h4>ICT Concepts</h4><p>Liquidity delivery, dealing ranges, sessions and imbalances.</p><span>ICT</span></article>
+          <article class="strategy-card"><b>03</b><h4>Trend trading</h4><p>Trade in the direction of a confirmed higher-timeframe trend.</p><span>Trend</span></article>
+          <article class="strategy-card"><b>04</b><h4>Range trading</h4><p>Look for reactions near established support and resistance.</p><span>Range</span></article>
+          <article class="strategy-card"><b>05</b><h4>News trading</h4><p>Plan around economic releases; spreads and slippage can rise.</p><span>News</span></article>
+          <article class="strategy-card"><b>06</b><h4>Retracement</h4><p>Look for pullbacks within a broader directional move.</p><span>Pullback</span></article>
+          <article class="strategy-card"><b>07</b><h4>Grid trading</h4><p>Predefined price levels; carries substantial risk in trends.</p><span>Grid</span></article>
+          <article class="strategy-card"><b>08</b><h4>Carry trades</h4><p>Consider interest-rate differentials and financing costs.</p><span>Carry</span></article>
+          <article class="strategy-card"><b>09</b><h4>50-pips-a-day</h4><p>A target concept, not a daily promise or guaranteed system.</p><span>Target-based</span></article>
+          <article class="strategy-card"><b>10</b><h4>One-hour strategy</h4><p>Use the 1H chart for context and a defined entry trigger.</p><span>1H</span></article>
+        </div>
+      </section>
+
+      <section class="panel journal-panel" id="journal">
+        <div class="panel-heading"><div><div class="eyebrow">PERSONAL TRACKER</div><h3>Trade journal</h3></div><span class="tag">SAVED ON THIS DEVICE</span></div>
+        <div class="journal-form">
+          <label>Pair<input id="journalPair" value="EUR/USD"></label>
+          <label>Direction<select id="journalDirection"><option>BUY</option><option>SELL</option></select></label>
+          <label>Result ($)<input id="journalResult" type="number" step="any" placeholder="e.g. 15 or -10"></label>
+          <button class="primary-btn" id="addTradeBtn">+ Add trade</button>
+        </div>
+        <div class="journal-summary"><span id="tradeCount">0 trades</span><strong id="journalPnl">$0.00 net P/L</strong></div>
+        <div class="table-wrap"><table><thead><tr><th>DATE</th><th>PAIR</th><th>TYPE</th><th>RESULT</th><th></th></tr></thead><tbody id="journalRows"><tr><td colspan="5" class="empty-row">No trades yet. Add your first trade above.</td></tr></tbody></table></div>
+      </section>
+      <footer>FOREX AI · V1 STARTER · Built for learning and trade planning. Not financial advice.</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
